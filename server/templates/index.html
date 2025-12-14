@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>C Compiler Visualization</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body data-theme="dark">
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1 class="title">C COMPILER VISUALIZATION</h1>
+            <button class="theme-toggle" onclick="toggleTheme()">TOGGLE THEME</button>
+        </header>
+
+        <!-- Controls -->
+        <div class="controls">
+            <select class="demo-select" id="demoSelect" onchange="loadDemoCode()">
+                <option value="">Select Demo Code</option>
+                <option value="simple">Simple Addition</option>
+                <option value="variables">Variables and Assignment</option>
+                <option value="ifelse">If-Else Statement</option>
+                <option value="loop">For Loop</option>
+                <option value="function">Function Declaration</option>
+                <option value="errors">Code with Errors</option>
+                <option value="comments">Code with Comments</option>
+            </select>
+        </div>
+
+        <!-- Code Editor -->
+        <div class="editor-container">
+            <textarea class="code-input" id="codeInput" placeholder="Write or load your C-like code here..." spellcheck="false"></textarea>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="action-buttons">
+            <button class="btn" onclick="runOperation('tokenize')" id="btn-tokenize">TOKENIZE</button>
+            <button class="btn" onclick="runOperation('syntax')" id="btn-syntax">SYNTAX</button>
+            <button class="btn" onclick="runOperation('semantic')" id="btn-semantic">SEMANTIC</button>
+            <button class="btn" onclick="runOperation('comments')" id="btn-comments">COMMENTS</button>
+        </div>
+
+        <!-- Output Section -->
+        <div class="output-section">
+            <!-- Selected Operation Panel -->
+            <div class="output-panel">
+                <div class="panel-header">Selected Operation</div>
+                <div class="panel-content" id="selectedOperation">
+                    <div class="operation-item">tokenize</div>
+                    <div class="operation-item">syntax check</div>
+                    <div class="operation-item">semantic check</div>
+                    <div class="operation-item">comments</div>
+                </div>
+            </div>
+
+            <!-- Test Case Panel -->
+            <div class="output-panel">
+                <div class="panel-header">Test Case</div>
+                <div class="panel-content" id="testCase">
+                    <div class="test-case-header">
+                        ------------------------Test case------------------------
+                    </div>
+                    <div class="empty-state">
+                        <div class="empty-icon">⚡</div>
+                        <div>Run any operation to see results here</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Explanation Panel -->
+            <div class="output-panel">
+                <div class="panel-header">Explanation</div>
+                <div class="panel-content" id="explanation">
+                    <div class="info-box">
+                        <div class="info-title">Welcome to C Compiler Visualization!</div>
+                        <div class="info-text">
+                            This tool visualizes compiler phases:
+                            <br><br>
+                            <strong>Available:</strong>
+                            <br>• Tokenize (Lexical)
+                            <br>• Syntax Check
+                            <br>• Semantic Check
+                            <br>• Comment Detection
+                            <br><br>
+                            Use the demo dropdown or type your own code.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>
